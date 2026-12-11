@@ -120,13 +120,13 @@ pnpm typecheck                        # tsc --noEmit em ambos
 
 ## Qualidade e testes
 
-- **89 testes automatizados** (80 no `core`, 9 no `web`), cobrindo:
+- **91 testes automatizados** (82 no `core`, 9 no `web`), cobrindo:
   - Todos os grupos de ICMS/PIS/COFINS/IPI suportados, individualmente.
   - Os três formatos de entrada: `nfeProc`, `NFe` pura, modelo 55 e modelo 65 (NFC-e).
   - Casos de erro: XML malformado, raiz não reconhecida, chave de acesso com dígito verificador inválido, campos obrigatórios ausentes.
   - Regressão de um bug real encontrado em revisão (`tpNF` inválido não gerava erro e produzia um documento corrompido silenciosamente — corrigido).
   - UI: arrastar arquivo inválido mostra erro sem travar a aplicação; exportação CSV gera cabeçalho correto; seleção da nota é atualizada corretamente ao remover itens da lista.
-  - Performance: parse de uma nota com 500 itens em menos de 200 ms (medido com aquecimento de JIT prévio, para evitar um teste instável).
+  - Performance: parse de uma nota com 500 itens em menos de 200 ms, com aquecimento de JIT. O benchmark roda na suíte normal, separado da coleta de cobertura para medir apenas o parser.
 - **Cobertura de código** no `core`: acima de 85% em statements/lines/functions (configurado como piso obrigatório em `vitest.config.ts`; o CI falha se cair abaixo disso).
 - Fixtures de teste usam **CNPJ, CPF, nomes e chaves de acesso fictícios**, gerados especificamente para os testes — nenhum dado fiscal real está commitado no repositório.
 
