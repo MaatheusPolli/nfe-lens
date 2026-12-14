@@ -1,0 +1,25 @@
+{
+  "name": "nfe-lens",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Parser de XML de NF-e/NFC-e para JSON tipado, com visualizador em React.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "pnpm --filter @nfe-lens/web run dev",
+    "test": "pnpm -r run test",
+    "test:coverage": "pnpm -r --if-present run test:coverage",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild": ">=0.28.1"
+    }
+  }
+}
